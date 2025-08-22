@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Smart Programming</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      border-radius: 16px;
+      max-width: 400px;
+      width: 100%;
+      padding: 40px 30px;
+      color: white;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .message.error {
+      text-align: center;
+      margin-bottom: 15px;
+      font-weight: 600;
+      color: #ff9b9b;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-bottom: 5px;
+      font-weight: 500;
+      color: #e0e0e0;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      padding: 12px;
+      margin-bottom: 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      outline: none;
+      transition: background-color 0.3s ease;
+    }
+
+    input::placeholder {
+      color: #ccc;
+    }
+
+    input:focus {
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    input[type="submit"] {
+      background-color: #00c6ff;
+      color: #fff;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #009ed9;
+    }
+
+    .links {
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    .links a {
+      color: #ffffff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .links a:hover {
+      color: #a1cfff;
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 30px 20px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Login Here</h2>
+
+    <div th:if="${errorMsg}" class="message error" th:text="${errorMsg}"></div>
+
+    <form th:action="@{/loginForm}" th:object="${user}" method="post">
+      <label for="email">Email ID</label>
+      <input type="text" id="email" th:field="*{email}" required placeholder="Enter your email" />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" th:field="*{password}" required placeholder="Enter your password" />
+
+      <input type="submit" value="Login" />
+    </form>
+
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="regPage">Register</a>
+    </div>
+  </div>
+</body>
+</html>
